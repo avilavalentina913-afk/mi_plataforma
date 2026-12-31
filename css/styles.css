@@ -1,0 +1,86 @@
+:root {
+  --amarillo: #ffcc00;
+  --naranja: #f57c00;
+  --blanco: #ffffff;
+  --negro: #111111;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 230px;
+  padding: 20px 14px;
+  background: var(--negro);
+  color: var(--blanco);
+  border-right: 6px solid var(--amarillo);
+  text-align: center;
+}
+
+.logo {
+  width: 110px;
+  height: auto;           
+  background: var(--blanco);
+  border-radius: 14px;
+  padding: 6px;
+}
+
+.nombre { font-weight: bold; }
+
+#menu a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  color: var(--blanco);
+  text-decoration: none;
+  text-align: left;
+}
+
+#menu a.activo {
+  background: var(--amarillo);
+  color: var(--negro);
+  font-weight: bold;
+}
+
+
+main {
+  margin-left: 230px;
+  padding: 30px;
+}
+
+h1 {
+  border-left: 8px solid var(--naranja);
+  padding-left: 12px;
+}
+
+.card {
+  border: 1px solid var(--negro);
+  border-top: 5px solid var(--amarillo);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    border-right: 0;
+    border-bottom: 5px solid var(--amarillo);
+  }
+  .logo { width: 70px; }
+  #menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  #menu a { padding: 10px; margin: 0; font-size: 14px; }
+  main { margin-left: 0; padding: 18px; }
+}
