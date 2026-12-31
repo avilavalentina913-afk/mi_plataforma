@@ -9,8 +9,7 @@
 </head>
 <body>
 
- 
-
+  <!-- Menú lateral con el logo -->
   <header class="sidebar">
     <img src="assets/logo.jpg" alt="Logo del liceo" class="logo">
     <p class="nombre">Apoyo a la Práctica Laboral</p>
@@ -22,7 +21,7 @@
     </nav>
   </header>
 
- 
+  <!-- Contenido: se muestra una sección a la vez -->
   <main>
     <section id="inicio">
       <h1>Inicio</h1>
@@ -31,20 +30,75 @@
 
     <section id="gestion">
       <h1>Gestión</h1>
-      <div class="card">Aquí irán la calculadora, el registro de horas y el currículum.</div>
+
+      <div class="card">
+        <h2>Calculadora de término</h2>
+        <form id="formulario" class="campos" novalidate>
+          <label>Fecha de inicio
+            <input type="date" id="fechaInicio">
+          </label>
+          <label>Total de horas exigidas
+            <input type="number" id="horasExigidas" min="1" max="2000">
+          </label>
+          <label>Hora de entrada
+            <input type="time" id="horaEntrada">
+          </label>
+          <label>Hora de salida
+            <input type="time" id="horaSalida">
+          </label>
+          <label>Descanso (minutos)
+            <input type="number" id="descanso" min="0" value="0">
+          </label>
+          <fieldset>
+            <legend>Días de asistencia</legend>
+            <label><input type="checkbox" name="dia" value="1" checked> Lun</label>
+            <label><input type="checkbox" name="dia" value="2" checked> Mar</label>
+            <label><input type="checkbox" name="dia" value="3" checked> Mié</label>
+            <label><input type="checkbox" name="dia" value="4" checked> Jue</label>
+            <label><input type="checkbox" name="dia" value="5" checked> Vie</label>
+            <label><input type="checkbox" name="dia" value="6"> Sáb</label>
+            <label><input type="checkbox" name="dia" value="0"> Dom</label>
+          </fieldset>
+          <button type="submit">Calcular</button>
+        </form>
+        <p id="mensaje" role="alert"></p>
+        <div id="resultado" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="card">
+        <h2>Feriados y ausencias</h2>
+        <p>Estos días se descuentan del cálculo.</p>
+        <div class="campos">
+          <label>Fecha
+            <input type="date" id="fechaLibre">
+          </label>
+          <label>Motivo
+            <select id="motivo">
+              <option>Ausencia</option>
+              <option>Feriado</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <button type="button" id="agregarDia">Agregar día</button>
+          <button type="button" id="agregarFeriados">Agregar feriados 2027</button>
+        </div>
+        <p id="avisoDias" role="status"></p>
+        <ul id="listaDias"></ul>
+      </div>
     </section>
 
     <section id="registros">
       <h1>Registros</h1>
-      <div class="card"></div>
+      <div class="card">Aquí se podrá consultar y editar la información.</div>
     </section>
 
     <section id="informes">
       <h1>Informes y estadísticas</h1>
-      <div class="card"></div>
+      <div class="card">Aquí irán los gráficos y la exportación de datos.</div>
     </section>
   </main>
 
   <script src="js/app.js"></script>
+  <script src="js/calculadora.js"></script>
 </body>
 </html>

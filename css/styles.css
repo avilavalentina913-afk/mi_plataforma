@@ -1,3 +1,4 @@
+/* Colores institucionales: se definen una vez y se reutilizan */
 :root {
   --amarillo: #ffcc00;
   --naranja: #f57c00;
@@ -14,7 +15,7 @@ body {
   color: var(--negro);
 }
 
-
+/* Menú lateral */
 .sidebar {
   position: fixed;
   top: 0;
@@ -30,7 +31,7 @@ body {
 
 .logo {
   width: 110px;
-  height: auto;           
+  height: auto;            /* mantiene las proporciones del logo */
   background: var(--blanco);
   border-radius: 14px;
   padding: 6px;
@@ -54,7 +55,7 @@ body {
   font-weight: bold;
 }
 
-
+/* Contenido */
 main {
   margin-left: 230px;
   padding: 30px;
@@ -72,6 +73,7 @@ h1 {
   padding: 20px;
 }
 
+/* Pantallas pequeñas: el menú pasa arriba */
 @media (max-width: 700px) {
   .sidebar {
     position: static;
@@ -83,4 +85,70 @@ h1 {
   #menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
   #menu a { padding: 10px; margin: 0; font-size: 14px; }
   main { margin-left: 0; padding: 18px; }
+}
+
+/* ===== Etapa 3: calculadora ===== */
+.card { margin-bottom: 20px; }
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+label { font-weight: bold; font-size: 14px; }
+
+input, select {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid var(--negro);
+  border-radius: 8px;
+  background: var(--blanco);
+}
+
+fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; }
+legend { font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+fieldset label { display: inline-block; margin-right: 14px; }
+input[type="checkbox"] {
+  display: inline;
+  width: auto;
+  min-height: 0;
+  accent-color: var(--naranja);
+}
+
+button {
+  min-height: 40px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: bold;
+  background: var(--amarillo);
+  color: var(--negro);
+  border: 2px solid var(--negro);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: var(--naranja); }
+
+#mensaje:not(:empty) { border-left: 6px solid var(--naranja); padding-left: 10px; font-weight: bold; }
+
+#resultado {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--amarillo);
+  border-radius: 10px;
+}
+#resultado strong { font-size: 26px; }
+
+#listaDias { list-style: none; padding: 0; }
+#listaDias li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--negro);
 }
