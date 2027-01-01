@@ -1,4 +1,3 @@
-/* Colores institucionales: se definen una vez y se reutilizan */
 :root {
   --amarillo: #ffcc00;
   --naranja: #f57c00;
@@ -15,7 +14,7 @@ body {
   color: var(--negro);
 }
 
-/* Menú lateral */
+/* menulateral */
 .sidebar {
   position: fixed;
   top: 0;
@@ -31,7 +30,7 @@ body {
 
 .logo {
   width: 110px;
-  height: auto;            /* mantiene las proporciones del logo */
+  height: auto;        
   background: var(--blanco);
   border-radius: 14px;
   padding: 6px;
@@ -55,7 +54,6 @@ body {
   font-weight: bold;
 }
 
-/* Contenido */
 main {
   margin-left: 230px;
   padding: 30px;
@@ -73,7 +71,7 @@ h1 {
   padding: 20px;
 }
 
-/* Pantallas pequeñas: el menú pasa arriba */
+
 @media (max-width: 700px) {
   .sidebar {
     position: static;
@@ -87,7 +85,7 @@ h1 {
   main { margin-left: 0; padding: 18px; }
 }
 
-/* ===== Etapa 3: calculadora ===== */
+/* calculAdora */
 .card { margin-bottom: 20px; }
 
 .campos {

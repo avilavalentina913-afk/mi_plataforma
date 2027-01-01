@@ -1,6 +1,3 @@
-// ===== Calculadora de término de práctica =====
-
-// Feriados nacionales de Chile 2027 (fuente: feriados.cl)
 const FERIADOS_2027 = [
   '2027-01-01', '2027-03-26', '2027-03-27', '2027-05-01', '2027-05-21', '2027-06-21',
   '2027-06-28', '2027-07-16', '2027-08-15', '2027-09-17', '2027-09-18', '2027-09-19',
@@ -8,28 +5,25 @@ const FERIADOS_2027 = [
 ];
 
 const CLAVE = 'mi-plataforma-calculadora';
+const MOTIVOS = ['Ausencia', 'Feriado', 'Otro'];
 
-// Lista de días sin práctica: { fecha: '2027-03-03', motivo: 'Ausencia' }
+
 let diasSinPractica = [];
 
-// Atajo para buscar un elemento de la página por su id
 const buscar = id => document.getElementById(id);
 
 
-// ---------- 1. Cálculos ----------
 
-// Convierte "08:30" en minutos (510)
 function aMinutos(hora) {
   const [horas, minutos] = hora.split(':').map(Number);
   return horas * 60 + minutos;
 }
 
-// Cambia "2027-03-05" por "05-03-2027"
+
 function mostrarFecha(fecha) {
   return fecha.split('-').reverse().join('-');
 }
 
-// Revisa los datos. Devuelve un mensaje de error, o '' si todo está bien.
 function validar(datos) {
   if (!datos.fechaInicio) return 'Ingresa la fecha de inicio.';
   if (datos.fechaInicio < '2000-01-01' || datos.fechaInicio > '2100-12-31') return 'Revisa el año de la fecha de inicio.';
@@ -45,18 +39,17 @@ function validar(datos) {
   return '';
 }
 
-// Avanza día por día hasta completar las horas exigidas
 function calcularTermino(datos) {
   const minutosDiarios = aMinutos(datos.horaSalida) - aMinutos(datos.horaEntrada) - datos.descanso;
   const minutosMeta = datos.horasExigidas * 60;
   const fechasLibres = diasSinPractica.map(d => d.fecha);
 
-  const fecha = new Date(datos.fechaInicio + 'T00:00:00Z'); // UTC evita saltos por cambio de hora
+  const fecha = new Date(datos.fechaInicio + 'T00:00:00Z'); 
   let acumulado = 0;
   let diasTrabajados = 0;
   let ultimaFecha = '';
 
-  // El límite de 4000 días evita que el ciclo se repita sin fin
+ 
   for (let i = 0; i < 4000 && acumulado < minutosMeta; i++) {
     const texto = fecha.toISOString().slice(0, 10);
     const esDiaDeAsistencia = datos.dias.includes(fecha.getUTCDay());
@@ -73,7 +66,6 @@ function calcularTermino(datos) {
 }
 
 
-// ---------- 2. Pantalla ----------
 
 function leerFormulario() {
   const marcados = document.querySelectorAll('input[name="dia"]:checked');
@@ -98,19 +90,29 @@ function mostrarResultado() {
   const horas = Math.floor(r.minutosDiarios / 60);
   const minutos = r.minutosDiarios % 60;
 
-  buscar('resultado').innerHTML = `
-    Fecha estimada de término<br>
-    <strong>${r.fechaTermino ? mostrarFecha(r.fechaTermino) : 'Fuera de rango'}</strong>
-    <p>Horas diarias: ${horas} h ${minutos} min<br>
-    Días de práctica necesarios: ${r.diasTrabajados}</p>`;
+ 
+  const termino = r.fechaTermino ? mostrarFecha(r.fechaTermino) : 'Fuera de rango';
+  buscar('resultado').replaceChildren(
+    crear('div', 'Fecha estimada de término'),
+    crear('strong', termino),
+    crear('p', `Horas diarias: ${horas} h ${minutos} min`),
+    crear('p', `Días de práctica necesarios: ${r.diasTrabajados}`)
+  );
 }
 
 
-// ---------- 3. Feriados y ausencias ----------
+function crear(etiqueta, texto) {
+  const elemento = document.createElement(etiqueta);
+  elemento.textContent = texto;
+  return elemento;
+}
+
+
+// Feriados y ausencia
 
 function mostrarDias() {
   const lista = buscar('listaDias');
-  lista.innerHTML = '';
+  lista.replaceChildren();
   diasSinPractica.sort((a, b) => a.fecha.localeCompare(b.fecha));
 
   diasSinPractica.forEach(dia => {
@@ -131,7 +133,7 @@ function mostrarDias() {
   });
 }
 
-// Agrega un día solo si no estaba (evita duplicados)
+
 function agregarDia(fecha, motivo) {
   if (diasSinPractica.some(d => d.fecha === fecha)) return false;
   diasSinPractica.push({ fecha, motivo });
@@ -139,7 +141,11 @@ function agregarDia(fecha, motivo) {
 }
 
 
-// ---------- 4. Guardar en el navegador ----------
+
+
+function esFecha(texto) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(texto);
+}
 
 function guardar() {
   try {
@@ -157,14 +163,16 @@ function cargar() {
     ['fechaInicio', 'horaEntrada', 'horaSalida', 'descanso'].forEach(id => buscar(id).value = f[id]);
     buscar('horasExigidas').value = f.horasExigidas || '';
     document.querySelectorAll('input[name="dia"]').forEach(c => c.checked = f.dias.includes(Number(c.value)));
-    diasSinPractica = guardado.diasSinPractica;
+    // No se confía en lo guardado: solo se aceptan fechas y motivos válidos
+    guardado.diasSinPractica.forEach(d => {
+      if (esFecha(d.fecha) && MOTIVOS.includes(d.motivo)) agregarDia(d.fecha, d.motivo);
+    });
     if (!validar(f)) mostrarResultado();
   } catch (error) {
-    // Si no hay datos o están dañados, se parte con el formulario vacío
   }
 }
 
-// Vuelve a dibujar todo después de un cambio en los días
+
 function actualizar() {
   mostrarDias();
   if (!validar(leerFormulario())) mostrarResultado();
@@ -172,7 +180,7 @@ function actualizar() {
 }
 
 
-// ---------- 5. Botones ----------
+//botones
 
 buscar('formulario').addEventListener('submit', evento => {
   evento.preventDefault(); // evita que la página se recargue
@@ -180,7 +188,7 @@ buscar('formulario').addEventListener('submit', evento => {
   guardar();
 });
 
-// Si cambia un dato, se oculta el resultado anterior
+
 buscar('formulario').addEventListener('input', () => {
   buscar('resultado').hidden = true;
   guardar();

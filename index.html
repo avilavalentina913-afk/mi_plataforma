@@ -2,6 +2,8 @@
 <html lang="es-CL">
 <head>
   <meta charset="utf-8">
+  <!-- Seguridad: solo se cargan archivos propios y no se envían datos a ningún servidor -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apoyo a la Práctica Laboral</title>
   <link rel="icon" href="assets/logo.jpg">
@@ -9,7 +11,7 @@
 </head>
 <body>
 
-  <!-- Menú lateral con el logo -->
+  
   <header class="sidebar">
     <img src="assets/logo.jpg" alt="Logo del liceo" class="logo">
     <p class="nombre">Apoyo a la Práctica Laboral</p>
@@ -21,7 +23,7 @@
     </nav>
   </header>
 
-  <!-- Contenido: se muestra una sección a la vez -->
+
   <main>
     <section id="inicio">
       <h1>Inicio</h1>
